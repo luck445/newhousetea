@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chá de Casa Nova - Silmara &amp; Marcos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="min-h-full bg-gray-50">
+  <header class="gradient-bg text-white py-16">
+   <div class="container mx-auto px-4 text-center">
+    <h1 class="text-5xl font-bold mb-4">🏠 Chá de Casa Nova</h1>
+    <h2 class="text-2xl mb-2">Silmara &amp; Marcos</h2>
+    <p class="text-xl opacity-90">13 de Dezembro, 2025</p>
+   </div>
+  </header>
+  <main class="container mx-auto px-4 py-12"><!-- Convite -->
+   <section class="text-center mb-16">
+    <div class="bg-white rounded-2xl shadow-lg p-8 max-w-3xl mx-auto">
+     <h3 class="text-3xl font-bold text-gray-800 mb-6">Você está convidado(a)! 🎉</h3>
+     <p class="text-lg text-gray-600 leading-relaxed mb-4">Estamos muito felizes em compartilhar este momento especial com você! Acabamos de nos mudar para nossa nova casa e queremos celebrar com nossos amigos e familiares queridos. Sua presença é o presente mais importante!</p>
+     <div class="bg-purple-50 border-l-4 border-purple-500 p-4 rounded">
+      <p class="text-sm text-purple-800"><strong>📞 Importante:</strong> Entre em contato com Silmara e Marcos para validar sua preferência de presente antes de confirmar!</p>
+     </div>
+    </div>
+   </section><!-- Lista de Presentes -->
+   <section class="mb-16">
+    <h3 class="text-3xl font-bold text-center text-gray-800 mb-8">🎁 Lista de Presentes</h3>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="giftList"><!-- Os presentes serão carregados aqui -->
+    </div>
+   </section><!-- Informações PIX -->
+   <section class="mb-16">
+    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl shadow-lg p-8 max-w-2xl mx-auto border-2 border-purple-200">
+     <div class="text-center mb-6">
+      <div class="text-5xl mb-3">
+       💝
+      </div>
+      <h3 class="text-3xl font-bold text-gray-800 mb-2">Prefere Contribuir com PIX?</h3>
+      <p class="text-gray-600">Qualquer valor é bem-vindo e muito apreciado!</p>
+     </div>
+     <div class="bg-white rounded-xl p-6 shadow-md">
+      <p class="text-sm font-semibold text-purple-900 mb-4 text-center">📱 Dados para transferência PIX:</p>
+      <div class="space-y-3 mb-4">
+       <div class="bg-purple-50 rounded-lg p-4">
+        <p class="text-xs text-gray-600 mb-1">Nome:</p>
+        <p class="font-semibold text-gray-800">Marcos Antônio Soares Da Cruz Junior</p>
+        <p class="text-sm text-gray-600">Nubank</p>
+       </div>
+       <div class="bg-purple-50 rounded-lg p-4">
+        <p class="text-xs text-gray-600 mb-1">Chave PIX (Telefone):</p>
+        <p class="font-mono font-bold text-xl text-purple-600">71985579509</p>
+       </div>
+      </div><button onclick="copyPixKeyMain()" class="w-full bg-purple-600 text-white py-3 px-4 rounded-lg hover:bg-purple-700 transition-colors font-semibold"> 📋 Copiar Chave PIX </button>
+     </div>
+    </div>
+   </section><!-- Confirmação de Presença -->
+   <section class="mb-16">
+    <div class="bg-white rounded-2xl shadow-lg p-8 max-w-2xl mx-auto">
+     <h3 class="text-3xl font-bold text-center text-gray-800 mb-6">📝 Confirme sua Presença</h3>
+     <form id="rsvpForm" class="space-y-4">
+      <div><label for="name" class="block text-sm font-medium text-gray-700 mb-2">Seu Nome</label> <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+      </div>
+      <div><label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mensagem (opcional)</label> <textarea id="message" name="message" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Deixe uma mensagem carinhosa..."></textarea>
+      </div><button type="submit" class="w-full bg-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-purple-700 transition-colors"> Confirmar Presença ✨ </button>
+     </form>
+     <div id="confirmationMessage" class="hidden mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+      Obrigado! Sua presença foi confirmada com sucesso! 🎉
+     </div>
+    </div>
+   </section>
+  </main><!-- Painel Administrativo -->
+  <section id="adminPanel" class="hidden bg-gray-900 text-white py-12">
+   <div class="container mx-auto px-4">
+    <div class="flex justify-between items-center mb-8">
+     <h3 class="text-3xl font-bold">🔐 Painel Administrativo</h3><button onclick="toggleAdmin()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700"> Fechar Painel </button>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8"><!-- Confirmações de Presença -->
+     <div class="bg-gray-800 rounded-xl p-6">
+      <h4 class="text-xl font-bold mb-4">📝 Confirmações de Presença</h4>
+      <div id="rsvpList" class="space-y-3">
+       <p class="text-gray-400">Nenhuma confirmação ainda...</p>
+      </div>
+      <div class="mt-4 p-3 bg-gray-700 rounded-lg">
+       <p class="text-sm">Total confirmado: <span id="totalGuests" class="font-bold">0 pessoas</span></p>
+      </div>
+     </div><!-- Status dos Presentes -->
+     <div class="bg-gray-800 rounded-xl p-6">
+      <h4 class="text-xl font-bold mb-4">🎁 Status dos Presentes</h4>
+      <div id="giftStatus" class="space-y-2"><!-- Status será carregado aqui -->
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <footer class="gradient-bg text-white text-center py-8 mt-16">
+   <p class="text-lg">Mal podemos esperar para celebrar com vocês! 💕</p>
+   <p class="opacity-80 mt-2">Com amor, Silmara &amp; Marcos</p><!-- Botão Admin (discreto) --> <button onclick="showAdminLogin()" class="mt-4 text-xs opacity-50 hover:opacity-100 transition-opacity"> Admin </button>
+  </footer><!-- Modal de Login Admin -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+   <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+    <h3 class="text-2xl font-bold text-gray-800 mb-4">🔐 Acesso Administrativo</h3>
+    <form id="adminLoginForm">
+     <div class="mb-4"><label for="adminPassword" class="block text-sm font-medium text-gray-700 mb-2">Senha</label> <input type="password" id="adminPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500" placeholder="Digite a senha...">
+     </div>
+     <div class="flex gap-3"><button type="submit" class="flex-1 bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700"> Entrar </button> <button type="button" onclick="hideAdminLogin()" class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400"> Cancelar </button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <script>
+        // Lista de presentes atualizada
+        const gifts = [
+            { name: "Ventilador Preto Mondial", price: 150, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "https://photos.app.goo.gl/o1QJp3B8boUMJnTW7" },
+            { name: "Conjunto de Taças Diamond Preto", price: 120, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/TACAS.jpg" },
+            { name: "Kit Panelas", price: 350, available: true, selectedBy: null, allowGroup: true, maxContributors: 4, contributors: [], image: "./IMAGENS/PANELAS.jpg" },
+            { name: "Lençol Cama Casal", price: 80, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/LENCOL.jpg" },
+            { name: "Edredom de Casal", price: 120, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/EDREDOM.jpg" },
+            { name: "Panela de Pressão Preta", price: 180, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/PANELA_PRESSAO.jpg" },
+            { name: "Cuscuzeira Preta", price: 90, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/CUSCUZEIRA.jpg" },
+            { name: "Travessas", price: 100, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/TRAVESSAS.jpg" },
+            { name: "Assadeiras", price: 80, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/ASSADEIRAS.jpg" },
+            { name: "Colchão", price: 800, available: true, selectedBy: null, allowGroup: true, maxContributors: 4, contributors: [], image: "./IMAGENS/COLCHAO.jpg" },
+            { name: "Sofá", price: 1000, available: true, selectedBy: null, allowGroup: true, maxContributors: 5, contributors: [], image: "./IMAGENS/SOFA.jpg" },
+            { name: "Armário", price: 1000, available: true, selectedBy: null, allowGroup: true, maxContributors: 5, contributors: [], image: "./IMAGENS/ARMARIO.jpg" },
+            { name: "Guarda-roupa", price: 1000, available: true, selectedBy: null, allowGroup: true, maxContributors: 5, contributors: [], image: "./IMAGENS/GUARDA_ROUPA.jpg" },
+            { name: "Sapateira", price: 200, available: true, selectedBy: null, allowGroup: true, maxContributors: 2, contributors: [], image: "./IMAGENS/SAPATEIRA.jpg" },
+            { name: "Mesa", price: 800, available: true, selectedBy: null, allowGroup: true, maxContributors: 4, contributors: [], image: "./IMAGENS/MESA.jpg" },
+            { name: "Sanduicheira", price: 120, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/SANDUICHEIRA.jpg" },
+            { name: "Liquidificador e Multi Processador Preto", price: 250, available: true, selectedBy: null, allowGroup: true, maxContributors: 3, contributors: [], image: "./IMAGENS/LIQUIDIFICADOR.jpg" },
+            { name: "TV", price: 1500, available: true, selectedBy: null, allowGroup: true, maxContributors: 6, contributors: [], image: "./IMAGENS/TV.jpg" },
+            { name: "Geladeira", price: 3000, available: true, selectedBy: null, allowGroup: true, maxContributors: 10, contributors: [], image: "./IMAGENS/GELADEIRA.jpg" },
+            { name: "Robô Aspirador", price: 800, available: true, selectedBy: null, allowGroup: true, maxContributors: 4, contributors: [], image: "./IMAGENS/ROBO_ASPIRADOR.jpg" },
+            { name: "Mop", price: 60, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/MOP.jpg" },
+            { name: "Máquina de Lavar", price: 2000, available: true, selectedBy: null, allowGroup: true, maxContributors: 8, contributors: [], image: "./IMAGENS/MAQUINA_LAVAR.jpg" },
+            { name: "Vaporizador de Roupas", price: 180, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/VAPORIZADOR.jpg" },
+            { name: "Cafeteira Elétrica Preta", price: 150, available: true, selectedBy: null, allowGroup: false, contributors: [], image: "./IMAGENS/CAFETEIRA.jpg" },
+            { name: "Airfryer Preta", price: 300, available: true, selectedBy: null, allowGroup: true, maxContributors: 3, contributors: [], image: "./IMAGENS/AIRFRYER.jpg" },
+            { name: "Fogão", price: 1000, available: true, selectedBy: null, allowGroup: true, maxContributors: 5, contributors: [], image: "./IMAGENS/FOGAO.jpg" },
+            { name: "Batedeira Preta", price: 200, available: true, selectedBy: null, allowGroup: true, maxContributors: 2, contributors: [], image: "./IMAGENS/BATEDEIRA.jpg" },
+            { name: "Microondas", price: 500, available: true, selectedBy: null, allowGroup: true, maxContributors: 3, contributors: [], image: "./IMAGENS/MICROONDAS.jpg" }
+        ];
+
+        // Configurar vaquinha automaticamente para produtos >= R$ 200
+        gifts.forEach(gift => {
+            if (gift.price >= 200) {
+                gift.allowGroup = true;
+                if (!gift.maxContributors) {
+                    gift.maxContributors = Math.min(Math.ceil(gift.price / 200), 10); // Máximo 10 pessoas
+                }
+            } else {
+                gift.allowGroup = false;
+            }
+        });
+
+        // Lista de confirmações
+        let rsvpList = [
+            { name: "Ana Silva", message: "Parabéns pela casa nova! 🏠", timestamp: "2024-12-01 14:30" },
+            { name: "Carlos Santos", message: "Mal posso esperar para conhecer a casa!", timestamp: "2024-12-02 09:15" }
+        ];
+
+        // Renderizar lista de presentes
+        function renderGifts() {
+            const giftList = document.getElementById('giftList');
+            giftList.innerHTML = '';
+            
+            gifts.forEach((gift, index) => {
+                const totalContributed = gift.contributors.reduce((sum, c) => sum + c.amount, 0);
+                const remaining = gift.price - totalContributed;
+                const isCompleted = remaining <= 0;
+                
+                const giftCard = document.createElement('div');
+                giftCard.className = `bg-white rounded-xl shadow-md p-6 card-hover ${(!gift.available && !gift.allowGroup) || isCompleted ? 'opacity-60' : ''}`;
+                
+                let statusContent = '';
+                let buttonContent = '';
+                
+                if (!gift.available && !gift.allowGroup) {
+                    // Presente individual já escolhido
+                    statusContent = `<span class="text-gray-500 font-medium">Já Escolhido ✓</span>`;
+                } else if (gift.allowGroup && gift.contributors.length > 0) {
+                    // Presente em grupo com contribuições
+                    const progressPercent = (totalContributed / gift.price) * 100;
+                    statusContent = `
+                        <div class="mb-3">
+                            <div class="bg-gray-200 rounded-full h-2 mb-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: ${progressPercent}%"></div>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                R$ ${totalContributed} de R$ ${gift.price} 
+                                (${gift.contributors.length}/${gift.maxContributors} pessoas)
+                            </p>
+                        </div>
+                    `;
+                    
+                    if (isCompleted) {
+                        buttonContent = `<span class="text-green-600 font-medium">Presente Completo! 🎉</span>`;
+                    } else if (gift.contributors.length < gift.maxContributors) {
+                        const amountPerPerson = Math.ceil(remaining / (gift.maxContributors - gift.contributors.length));
+                        buttonContent = `
+                            <button onclick="joinGroup(${index})" 
+                                    class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors w-full mb-2">
+                                Participar (R$ ${amountPerPerson}) 🤝
+                            </button>
+                        `;
+                    } else {
+                        buttonContent = `<span class="text-orange-500 font-medium">Grupo Completo</span>`;
+                    }
+                } else if (gift.allowGroup) {
+                    // Presente que permite grupo mas ainda não tem contribuições
+                    const amountPerPerson = Math.ceil(gift.price / gift.maxContributors);
+                    buttonContent = `
+                        <div class="space-y-2">
+                            <button onclick="selectGift(${index})" 
+                                    class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors w-full">
+                                Dar Sozinho 🎁
+                            </button>
+                            <button onclick="startGroup(${index})" 
+                                    class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors w-full">
+                                Iniciar Vaquinha (R$ ${amountPerPerson}) 🤝
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    // Presente individual disponível
+                    buttonContent = `
+                        <button onclick="selectGift(${index})" 
+                                class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors w-full">
+                            Escolher Este 🎁
+                        </button>
+                    `;
+                }
+                
+                giftCard.innerHTML = `
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">${gift.name}</h4>
+                        <p class="text-purple-600 font-bold text-xl mb-4">R$ ${gift.price}</p>
+                        ${gift.allowGroup ? '<p class="text-xs text-blue-600 mb-3">🤝 Permite vaquinha</p>' : ''}
+                        ${statusContent}
+                        ${buttonContent}
+                    </div>
+                `;
+                giftList.appendChild(giftCard);
+            });
+            
+            // Atualizar painel admin se estiver visível
+            if (!document.getElementById('adminPanel').classList.contains('hidden')) {
+                renderAdminGiftStatus();
+            }
+        }
+
+        // Selecionar presente individual
+        function selectGift(index) {
+            const gift = gifts[index];
+            if (gift.available) {
+                // Criar modal customizado para entrada de nome
+                const nameModal = document.createElement('div');
+                nameModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+                nameModal.innerHTML = `
+                    <div class="bg-white rounded-xl p-6 max-w-md w-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">🎁 Confirmar Presente</h3>
+                        <p class="text-gray-600 mb-4">
+                            Você escolheu: <strong class="text-purple-600">${gift.name}</strong>
+                        </p>
+                        <input type="text" id="guestNameInput" placeholder="Digite seu nome completo..." 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        <div class="flex gap-3">
+                            <button onclick="confirmSelectGift(${index})" 
+                                    class="flex-1 bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700">
+                                Confirmar
+                            </button>
+                            <button onclick="closeNameModal()" 
+                                    class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400">
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+                `;
+                nameModal.id = 'nameModal';
+                document.body.appendChild(nameModal);
+                
+                // Focar no input
+                setTimeout(() => {
+                    document.getElementById('guestNameInput').focus();
+                }, 100);
+            }
+        }
+        
+        function confirmSelectGift(index) {
+            const guestName = document.getElementById('guestNameInput').value;
+            if (guestName && guestName.trim()) {
+                gifts[index].available = false;
+                gifts[index].selectedBy = guestName.trim();
+                closeNameModal();
+                renderGifts();
+                showPixModal(gifts[index].name, gifts[index].price);
+            } else {
+                showMessage('Por favor, digite seu nome completo!', 'error');
+            }
+        }
+        
+        function closeNameModal() {
+            const modal = document.getElementById('nameModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Iniciar vaquinha
+        function startGroup(index) {
+            const gift = gifts[index];
+            const amountPerPerson = Math.ceil(gift.price / gift.maxContributors);
+            
+            const nameModal = document.createElement('div');
+            nameModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            nameModal.innerHTML = `
+                <div class="bg-white rounded-xl p-6 max-w-md w-full">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">🤝 Iniciar Vaquinha</h3>
+                    <p class="text-gray-600 mb-2">
+                        Presente: <strong class="text-purple-600">${gift.name}</strong>
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        Sua parte: <strong class="text-green-600">R$ ${amountPerPerson}</strong>
+                    </p>
+                    <input type="text" id="groupNameInput" placeholder="Digite seu nome completo..." 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                    <div class="flex gap-3">
+                        <button onclick="confirmStartGroup(${index})" 
+                                class="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700">
+                            Confirmar
+                        </button>
+                        <button onclick="closeGroupModal()" 
+                                class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400">
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            `;
+            nameModal.id = 'groupModal';
+            document.body.appendChild(nameModal);
+            
+            setTimeout(() => {
+                document.getElementById('groupNameInput').focus();
+            }, 100);
+        }
+        
+        function confirmStartGroup(index) {
+            const guestName = document.getElementById('groupNameInput').value;
+            if (guestName && guestName.trim()) {
+                const amountPerPerson = Math.ceil(gifts[index].price / gifts[index].maxContributors);
+                gifts[index].contributors.push({
+                    name: guestName.trim(),
+                    amount: amountPerPerson
+                });
+                closeGroupModal();
+                renderGifts();
+                showPixModal(gifts[index].name, amountPerPerson);
+            } else {
+                showMessage('Por favor, digite seu nome completo!', 'error');
+            }
+        }
+
+        // Participar da vaquinha
+        function joinGroup(index) {
+            const gift = gifts[index];
+            const totalContributed = gift.contributors.reduce((sum, c) => sum + c.amount, 0);
+            const remaining = gift.price - totalContributed;
+            const spotsLeft = gift.maxContributors - gift.contributors.length;
+            
+            if (spotsLeft > 0) {
+                const amountPerPerson = Math.ceil(remaining / spotsLeft);
+                
+                const nameModal = document.createElement('div');
+                nameModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+                nameModal.innerHTML = `
+                    <div class="bg-white rounded-xl p-6 max-w-md w-full">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">🤝 Participar da Vaquinha</h3>
+                        <p class="text-gray-600 mb-2">
+                            Presente: <strong class="text-purple-600">${gift.name}</strong>
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            Sua parte: <strong class="text-green-600">R$ ${amountPerPerson}</strong>
+                        </p>
+                        <input type="text" id="joinNameInput" placeholder="Digite seu nome completo..." 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        <div class="flex gap-3">
+                            <button onclick="confirmJoinGroup(${index})" 
+                                    class="flex-1 bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700">
+                                Confirmar
+                            </button>
+                            <button onclick="closeJoinModal()" 
+                                    class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400">
+                                Cancelar
+                            </button>
+                        </div>
+                    </div>
+                `;
+                nameModal.id = 'joinModal';
+                document.body.appendChild(nameModal);
+                
+                setTimeout(() => {
+                    document.getElementById('joinNameInput').focus();
+                }, 100);
+            }
+        }
+        
+        function confirmJoinGroup(index) {
+            const guestName = document.getElementById('joinNameInput').value;
+            if (guestName && guestName.trim()) {
+                const gift = gifts[index];
+                const totalContributed = gift.contributors.reduce((sum, c) => sum + c.amount, 0);
+                const remaining = gift.price - totalContributed;
+                const spotsLeft = gift.maxContributors - gift.contributors.length;
+                const amountPerPerson = Math.ceil(remaining / spotsLeft);
+                
+                gift.contributors.push({
+                    name: guestName.trim(),
+                    amount: amountPerPerson
+                });
+                closeJoinModal();
+                renderGifts();
+                showPixModal(gift.name, amountPerPerson);
+            } else {
+                showMessage('Por favor, digite seu nome completo!', 'error');
+            }
+        }
+        
+        function closeGroupModal() {
+            const modal = document.getElementById('groupModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        function closeJoinModal() {
+            const modal = document.getElementById('joinModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Mostrar modal de escolha (PIX ou Comprar)
+        function showPixModal(giftName, amount) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+                    <div class="text-center mb-6">
+                        <div class="text-5xl mb-4">🎉</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Presente Confirmado!</h3>
+                        <p class="text-gray-600">${giftName}</p>
+                        <p class="text-purple-600 font-bold text-2xl mt-2">R$ ${amount}</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-center text-gray-700 font-medium mb-4">Como você prefere contribuir?</p>
+                        
+                        <button onclick="showPixDetails()" class="w-full bg-purple-600 text-white py-4 px-4 rounded-lg hover:bg-purple-700 transition-colors font-semibold mb-3 flex items-center justify-center gap-2">
+                            <span class="text-2xl">💰</span>
+                            <span>Transferir via PIX</span>
+                        </button>
+                        
+                        <button onclick="confirmBuyMyself()" class="w-full bg-green-600 text-white py-4 px-4 rounded-lg hover:bg-green-700 transition-colors font-semibold flex items-center justify-center gap-2">
+                            <span class="text-2xl">🛒</span>
+                            <span>Vou Comprar o Item</span>
+                        </button>
+                    </div>
+                    
+                    <button onclick="closePixModal()" class="w-full bg-gray-200 text-gray-700 py-3 px-4 rounded-lg hover:bg-gray-300 transition-colors font-semibold">
+                        Fechar
+                    </button>
+                </div>
+            `;
+            modal.id = 'pixModal';
+            document.body.appendChild(modal);
+        }
+        
+        // Mostrar detalhes do PIX
+        function showPixDetails() {
+            const modal = document.getElementById('pixModal');
+            if (modal) {
+                modal.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+                        <div class="text-center mb-6">
+                            <div class="text-5xl mb-4">💰</div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Transferir via PIX</h3>
+                        </div>
+                        
+                        <div class="bg-purple-50 border-2 border-purple-200 rounded-xl p-6 mb-6">
+                            <p class="text-sm font-semibold text-purple-900 mb-3">
+                                📱 Use a chave abaixo para contribuir via PIX:
+                            </p>
+                            <div class="bg-white rounded-lg p-4 mb-3">
+                                <p class="text-xs text-gray-600 mb-1">Nome:</p>
+                                <p class="font-semibold text-gray-800 text-sm mb-3">Marcos Antônio Soares Da Cruz Junior - Nubank</p>
+                                <p class="text-xs text-gray-600 mb-1">Chave PIX (Telefone):</p>
+                                <p class="font-mono font-bold text-lg text-purple-600" id="pixKey">71985579509</p>
+                            </div>
+                            <button onclick="copyPixKey()" class="w-full bg-purple-600 text-white py-3 px-4 rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                                📋 Copiar Chave PIX
+                            </button>
+                        </div>
+                        
+                        <button onclick="closePixModal()" class="w-full bg-gray-200 text-gray-700 py-3 px-4 rounded-lg hover:bg-gray-300 transition-colors font-semibold">
+                            Fechar
+                        </button>
+                    </div>
+                `;
+            }
+        }
+        
+        // Confirmar que vai comprar o item
+        function confirmBuyMyself() {
+            const modal = document.getElementById('pixModal');
+            if (modal) {
+                modal.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 max-w-md w-full">
+                        <div class="text-center mb-6">
+                            <div class="text-5xl mb-4">🛒</div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Perfeito!</h3>
+                            <p class="text-gray-600 text-lg">Você escolheu comprar o item por conta própria.</p>
+                        </div>
+                        
+                        <div class="bg-green-50 border-2 border-green-200 rounded-xl p-6 mb-6">
+                            <p class="text-sm text-green-900 mb-3">
+                                ✅ <strong>Lembre-se:</strong>
+                            </p>
+                            <ul class="text-sm text-green-800 space-y-2 list-disc list-inside">
+                                <li>Entre em contato com Silmara e Marcos para confirmar detalhes</li>
+                                <li>Verifique especificações e preferências do item</li>
+                                <li>Combine a melhor forma de entrega</li>
+                            </ul>
+                        </div>
+                        
+                        <button onclick="closePixModal()" class="w-full bg-purple-600 text-white py-3 px-4 rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                            Entendi!
+                        </button>
+                    </div>
+                `;
+            }
+        }
+        
+        function copyPixKey() {
+            const pixKey = '71985579509';
+            navigator.clipboard.writeText(pixKey).then(() => {
+                showMessage('Chave PIX copiada! 📋', 'success');
+            }).catch(() => {
+                showMessage('Chave PIX: 71985579509', 'success');
+            });
+        }
+        
+        function copyPixKeyMain() {
+            const pixKey = '71985579509';
+            navigator.clipboard.writeText(pixKey).then(() => {
+                showMessage('Chave PIX copiada! 📋', 'success');
+            }).catch(() => {
+                showMessage('Chave PIX: 71985579509', 'success');
+            });
+        }
+        
+        function closePixModal() {
+            const modal = document.getElementById('pixModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Mostrar mensagem
+        function showMessage(text, type = 'success') {
+            const message = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+            message.className = `fixed top-4 right-4 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50`;
+            message.textContent = text;
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                message.remove();
+            }, 4000);
+        }
+
+        // Confirmar presença
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const message = document.getElementById('message').value;
+            
+            // Adicionar à lista
+            rsvpList.push({
+                name: name,
+                message: message,
+                timestamp: new Date().toLocaleString('pt-BR')
+            });
+            
+            // Simular envio
+            setTimeout(() => {
+                document.getElementById('confirmationMessage').classList.remove('hidden');
+                this.reset();
+                
+                // Atualizar painel admin se estiver visível
+                if (!document.getElementById('adminPanel').classList.contains('hidden')) {
+                    renderAdminRSVP();
+                }
+            }, 500);
+        });
+
+        // Funções do painel administrativo
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function toggleAdmin() {
+            document.getElementById('adminPanel').classList.add('hidden');
+        }
+
+        // Login admin
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === '290522') {
+                hideAdminLogin();
+                document.getElementById('adminPanel').classList.remove('hidden');
+                renderAdminRSVP();
+                renderAdminGiftStatus();
+                
+                // Scroll para o painel
+                document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                showMessage('Senha incorreta!', 'error');
+            }
+        });
+
+        // Renderizar confirmações no admin
+        function renderAdminRSVP() {
+            const rsvpListElement = document.getElementById('rsvpList');
+            const totalGuestsElement = document.getElementById('totalGuests');
+            
+            if (rsvpList.length === 0) {
+                rsvpListElement.innerHTML = '<p class="text-gray-400">Nenhuma confirmação ainda...</p>';
+                totalGuestsElement.textContent = '0 pessoas';
+                return;
+            }
+            
+            rsvpListElement.innerHTML = '';
+            
+            rsvpList.forEach(rsvp => {
+                const rsvpCard = document.createElement('div');
+                rsvpCard.className = 'bg-gray-700 rounded-lg p-4';
+                rsvpCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h5 class="font-semibold">${rsvp.name}</h5>
+                        <span class="text-xs text-gray-400">${rsvp.timestamp}</span>
+                    </div>
+                    ${rsvp.message ? `<p class="text-sm text-blue-300 italic">"${rsvp.message}"</p>` : ''}
+                `;
+                rsvpListElement.appendChild(rsvpCard);
+            });
+            
+            totalGuestsElement.textContent = `${rsvpList.length} pessoas confirmadas`;
+        }
+
+        // Renderizar status dos presentes no admin
+        function renderAdminGiftStatus() {
+            const giftStatusElement = document.getElementById('giftStatus');
+            giftStatusElement.innerHTML = '';
+            
+            const available = gifts.filter(g => g.available && g.contributors.length === 0).length;
+            const selected = gifts.filter(g => !g.available && !g.allowGroup).length;
+            const inProgress = gifts.filter(g => g.contributors.length > 0).length;
+            
+            // Resumo
+            const summary = document.createElement('div');
+            summary.className = 'mb-4 p-3 bg-gray-700 rounded-lg';
+            summary.innerHTML = `
+                <p class="text-sm">
+                    <span class="text-green-400">Disponíveis: ${available}</span> • 
+                    <span class="text-blue-400">Vaquinhas: ${inProgress}</span> • 
+                    <span class="text-red-400">Completos: ${selected}</span>
+                </p>
+            `;
+            giftStatusElement.appendChild(summary);
+            
+            // Lista detalhada
+            gifts.forEach(gift => {
+                const totalContributed = gift.contributors.reduce((sum, c) => sum + c.amount, 0);
+                const isCompleted = totalContributed >= gift.price;
+                
+                const statusItem = document.createElement('div');
+                let bgColor = 'bg-green-900';
+                let textColor = 'text-green-300';
+                let statusText = 'Disponível';
+                
+                if (gift.contributors.length > 0) {
+                    bgColor = isCompleted ? 'bg-purple-900' : 'bg-blue-900';
+                    textColor = isCompleted ? 'text-purple-300' : 'text-blue-300';
+                    statusText = isCompleted ? 'Vaquinha Completa' : `Vaquinha: R$ ${totalContributed}/R$ ${gift.price}`;
+                } else if (!gift.available) {
+                    bgColor = 'bg-red-900';
+                    textColor = 'text-red-300';
+                    statusText = `Escolhido por ${gift.selectedBy}`;
+                }
+                
+                statusItem.className = `${bgColor} rounded-lg p-3 mb-2`;
+                
+                // Botão de cancelar apenas se o presente foi escolhido ou tem contribuintes
+                const canCancel = !gift.available || gift.contributors.length > 0;
+                const giftIndex = gifts.indexOf(gift);
+                
+                statusItem.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="flex-1">
+                            <span class="text-sm font-medium text-white">${gift.name}</span>
+                            <p class="text-xs ${textColor}">${statusText}</p>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-xs text-gray-400">R$ ${gift.price}</span>
+                            ${canCancel ? `
+                                <button onclick="cancelGift(${giftIndex})" 
+                                        class="bg-red-600 hover:bg-red-700 text-white text-xs px-2 py-1 rounded transition-colors">
+                                    ✕ Cancelar
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                    ${gift.contributors.length > 0 ? `
+                        <div class="mt-2 text-xs text-gray-300">
+                            <p class="mb-1">Contribuintes:</p>
+                            ${gift.contributors.map(c => `<span class="inline-block bg-gray-600 px-2 py-1 rounded mr-1 mb-1">${c.name}: R$ ${c.amount}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                `;
+                giftStatusElement.appendChild(statusItem);
+            });
+        }
+
+        // Cancelar presente (admin)
+        function cancelGift(index) {
+            const gift = gifts[index];
+            const giftName = gift.name;
+            
+            // Criar modal de confirmação
+            const confirmModal = document.createElement('div');
+            confirmModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            confirmModal.innerHTML = `
+                <div class="bg-white rounded-xl p-6 max-w-md w-full">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">⚠️ Confirmar Cancelamento</h3>
+                    <p class="text-gray-600 mb-4">
+                        Tem certeza que deseja cancelar o presente:<br>
+                        <strong class="text-purple-600">${giftName}</strong>
+                    </p>
+                    ${gift.contributors.length > 0 ? `
+                        <p class="text-sm text-orange-600 mb-4">
+                            ⚠️ Este presente tem ${gift.contributors.length} contribuinte(s). Todos serão removidos.
+                        </p>
+                    ` : ''}
+                    <div class="flex gap-3">
+                        <button onclick="confirmCancelGift(${index})" 
+                                class="flex-1 bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700">
+                            Sim, Cancelar
+                        </button>
+                        <button onclick="closeConfirmModal()" 
+                                class="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400">
+                            Não
+                        </button>
+                    </div>
+                </div>
+            `;
+            confirmModal.id = 'confirmCancelModal';
+            document.body.appendChild(confirmModal);
+        }
+        
+        function confirmCancelGift(index) {
+            const gift = gifts[index];
+            
+            // Resetar o presente
+            gift.available = true;
+            gift.selectedBy = null;
+            gift.contributors = [];
+            
+            // Fechar modal
+            closeConfirmModal();
+            
+            // Atualizar visualizações
+            renderGifts();
+            renderAdminGiftStatus();
+            
+            showMessage(`Presente "${gift.name}" foi liberado novamente! ✓`, 'success');
+        }
+        
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmCancelModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Inicializar
+        renderGifts();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99d8a501c1868b79',t:'MTc2Mjk3NzkzMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
